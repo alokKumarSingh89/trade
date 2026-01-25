@@ -1,0 +1,78 @@
+<div class="space-y-8">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-bold text-slate-900">Portfolio Overview</h1>
+      <p class="text-slate-500 text-sm mt-1">Welcome back, here's what's happening today.</p>
+    </div>
+    <div class="flex gap-3">
+      <button class="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-all shadow-sm">Export PDF</button>
+      <button class="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-all shadow-md shadow-indigo-100">+ New Trade</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <% [
+      {title: "Total Balance", val: "$42,850.12", change: "+2.4%", up: true},
+      {title: "Monthly Profit", val: "$8,210.00", change: "-0.8%", up: false},
+      {title: "Active Positions", val: "14", change: "+3", up: true}
+    ].each do |stat| %>
+      <div class="relative overflow-hidden p-6 bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex justify-between items-start">
+          <p class="text-sm font-medium text-slate-500"><%= stat[:title] %></p>
+          <span class="px-2 py-1 text-xs font-bold rounded-lg <%= stat[:up] ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600' %>">
+            <%= stat[:change] %>
+          </span>
+        </div>
+        <h3 class="text-3xl font-bold text-slate-900 mt-3 tracking-tight"><%= stat[:val] %></h3>
+        <div class="mt-4 flex items-center text-xs text-slate-400">
+          <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3"></path></svg>
+          Updated 2 mins ago
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+      <h3 class="font-bold text-slate-800">Recent Transactions</h3>
+      <a href="#" class="text-sm font-medium text-indigo-600 hover:text-indigo-700">View all</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead class="bg-slate-50/50">
+          <tr>
+            <th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Asset</th>
+            <th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Type</th>
+            <th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Amount</th>
+            <th class="px-6 py-3 text-[11px] font-bold text-slate-400 uppercase tracking-wider">Status</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <% [
+            { name: "Bitcoin", symbol: "BTC", type: "Buy", amount: "0.45 BTC", status: "Completed" },
+            { name: "Ethereum", symbol: "ETH", type: "Sell", amount: "2.10 ETH", status: "Pending" }
+          ].each do |tx| %>
+            <tr class="hover:bg-slate-50/50 transition-colors">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center font-bold text-xs"><%= tx[:symbol][0] %></div>
+                  <div>
+                    <p class="text-sm font-semibold text-slate-800"><%= tx[:name] %></p>
+                    <p class="text-xs text-slate-500"><%= tx[:symbol] %></p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-sm text-slate-600"><%= tx[:type] %></td>
+              <td class="px-6 py-4 text-sm font-medium text-slate-800"><%= tx[:amount] %></td>
+              <td class="px-6 py-4">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium <%= tx[:status] == 'Completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700' %>">
+                  <%= tx[:status] %>
+                </span>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
