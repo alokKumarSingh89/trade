@@ -1,0 +1,2 @@
+<%# Replace only the specific broker row in your list %>
+<%= turbo_stream.replace dom_id(@broker_config), partial: "broker_config", locals: { broker_config: @broker_config } %>

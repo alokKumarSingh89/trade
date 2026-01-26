@@ -1,0 +1,3 @@
+<%# Append the new broker to your list and clear the form %>
+<%= turbo_stream.append "broker_list", partial: "broker_config", locals: { broker_config: @broker_config } %>
+<%= turbo_stream.replace "new_broker_form", partial: "form", locals: { broker_config: BrokerConfig.new } %>

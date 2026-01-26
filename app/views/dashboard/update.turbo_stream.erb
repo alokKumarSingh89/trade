@@ -1,0 +1,9 @@
+<%# app/views/dhan_tokens/update.turbo_stream.erb %>
+
+<%# 1. Update the specific card on the dashboard %>
+<%= turbo_stream.replace "dashboard_#{dom_id(@broker_config)}", 
+                          partial: "dashboard/broker_card", 
+                          locals: { broker: @broker_config } %>
+
+<%# 2. Show the success/error toast %>
+<%= turbo_stream.prepend "flash_container", partial: "shared/flash" %>

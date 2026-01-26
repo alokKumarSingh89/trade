@@ -1,0 +1,49 @@
+<%# app/views/dashboard/_broker_card.html.erb %>
+<%= turbo_frame_tag "dashboard_#{dom_id(broker)}" do %>
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 h-full flex flex-col justify-between">
+    <div>
+      <div class="flex justify-between items-start mb-6">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 font-bold border border-indigo-100">
+            DH
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 text-sm"><%= broker.name %></h4>
+            <span class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Dhan HQ v2</span>
+          </div>
+        </div>
+
+        <%# Determine status based on updated_at %>
+        <% is_live = broker.updated_at > 24.hours.ago %>
+        <div class="flex items-center space-x-1.5">
+          <div class="w-2 h-2 rounded-full <%= is_live ? 'bg-emerald-500' : 'bg-rose-500 animate-pulse' %>"></div>
+          <span class="text-[10px] font-bold text-slate-500">
+            <%= is_live ? 'SESSION ACTIVE' : 'EXPIRED' %>
+          </span>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 mb-4">
+        <div class="flex justify-between items-center text-[11px]">
+          <span class="text-slate-500">Last Sync</span>
+          <span class="text-slate-700 font-mono font-bold"
+                    data-controller="local-time"
+                    data-local-time-utc-value="<%= broker.updated_at.iso8601 %>">
+                <%# This text gets replaced by the Stimulus controller on load %>
+                <%= broker.updated_at.strftime("%H:%M:%S") %> UTC
+            </span>
+        </div>
+      </div>
+    </div>
+
+    <%= button_to dhan_path(broker), 
+                  method: :patch, 
+                  data: { turbo_submits_with: "Renewing..." },
+                  class: "w-full py-3 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-slate-800 transition flex items-center justify-center space-x-2" do %>
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+      </svg>
+      <span>Renew Token</span>
+    <% end %>
+  </div>
+<% end %>

@@ -4,8 +4,17 @@
 
 import { application } from "./application"
 
-import HelloController from "./hello_controller"
-application.register("hello", HelloController)
+import BrokerFormController from "./broker_form_controller"
+application.register("broker-form", BrokerFormController)
+
+import DropdownController from "./dropdown_controller"
+application.register("dropdown", DropdownController)
+
+import LocalTimeController from "./local_time_controller"
+application.register("local-time", LocalTimeController)
 
 import NavigationController from "./navigation_controller"
 application.register("navigation", NavigationController)
+
+import ToastController from "./toast_controller"
+application.register("toast", ToastController)
